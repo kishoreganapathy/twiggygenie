@@ -13,8 +13,8 @@ BACKEND_API_URL = os.getenv(
     "http://localhost:5000"
 ).rstrip("/")
 
-MCP_HOST = os.getenv("MCP_HOST", "127.0.0.1")
-MCP_PORT = int(os.getenv("MCP_PORT", "8000"))
+MCP_HOST = os.getenv("MCP_HOST", "0.0.0.0")
+MCP_PORT = int(os.getenv("PORT", os.getenv("MCP_PORT", "8000")))
 REQUEST_TIMEOUT = float(
     os.getenv("REQUEST_TIMEOUT_SECONDS", "20")
 )
