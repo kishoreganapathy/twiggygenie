@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import re
 import time
@@ -27,8 +27,8 @@ MCP_SERVER_URL = os.getenv(
     "MCP_SERVER_URL",
     "http://127.0.0.1:8000/mcp"
 )
-AGENT_HOST = os.getenv("AGENT_HOST", "127.0.0.1")
-AGENT_PORT = int(os.getenv("AGENT_PORT", "8001"))
+AGENT_HOST = os.getenv("AGENT_HOST", "0.0.0.0")
+AGENT_PORT = int(os.getenv("PORT", os.getenv("AGENT_PORT", "8001")))
 
 if not GROQ_API_KEY:
     raise RuntimeError("GROQ_API_KEY is missing from agent-service/.env")
@@ -639,5 +639,6 @@ if __name__ == "__main__":
         "main:app",
         host=AGENT_HOST,
         port=AGENT_PORT,
-        reload=True,
+        reload=False,
     )
+
