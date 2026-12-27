@@ -1,0 +1,37 @@
+@'
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node.js
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated files
+coverage/
+*.db
+*.sqlite
+*.sqlite3
+'@ | Set-Content -Encoding utf8 .gitignore
